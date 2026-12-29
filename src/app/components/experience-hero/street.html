@@ -1,0 +1,83 @@
+<div
+  class="frame"
+  [class.live]="ready()"
+  [class.clickable]="hover() && hover() !== selection()"
+  (pointerenter)="warm($event)"
+>
+  <img
+    [src]="poster() + '-800.webp'"
+    [attr.srcset]="poster() + '-800.webp 800w, ' + poster() + '-1600.webp 1600w'"
+    sizes="(max-width: 899px) 100vw, (max-width: 1360px) 57vw, 780px"
+    width="1600"
+    height="1000"
+    fetchpriority="high"
+    [alt]="
+      failed() && selection()
+        ? scenes[selection()!].alt
+        : 'Nocna uliczka z salonem fryzjerskim, kawiarnią i serwisem rowerowym'
+    "
+  />
+  <canvas
+    #canvas
+    aria-hidden="true"
+    (webglcontextlost)="unavailable()"
+    (pointermove)="point($event)"
+    (pointerleave)="hover.set(null)"
+    (click)="visit($event)"
+  ></canvas>
+  @if (canExpand()) {
+    <button
+      class="expand"
+      type="button"
+      (click)="expand()"
+      [attr.aria-label]="fullscreen() ? 'Zamknij pełny ekran' : 'Pełny ekran'"
+    >
+      @if (fullscreen()) {
+        <svg lucideMinimize [size]="17" />
+      } @else {
+        <svg lucideMaximize [size]="17" />
+      }
+    </button>
+  }
+  @if (selection()) {
+    <button class="back" type="button" (click)="back()">
+      <svg lucideArrowLeft [size]="17" /> Cała ulica
+    </button>
+  }
+</div>
+<div class="industries" role="group" aria-label="Wybierz lokal">
+  @for (id of order; track id) {
+    <button
+      type="button"
+      [class.hovered]="hover() === id"
+      [attr.aria-pressed]="selection() === id"
+      (click)="select(id)"
+    >
+      @switch (id) {
+        @case ('gastronomia') {
+          <svg lucideCoffee [size]="17" />
+        }
+        @case ('wizyty') {
+          <svg lucideScissors [size]="17" />
+        }
+        @case ('fachowcy') {
+          <svg lucideBike [size]="18" />
+        }
+      }
+      {{ scenes[id].label }}
+    </button>
+  }
+</div>
+<div class="hint" role="status">
+  @if (loading() && selection()) {
+    Wczytuję uliczkę 3D…
+  } @else if (selection()) {
+    @if (failed()) {
+      Widok statyczny
+    } @else {
+      {{ examples[selection()!] }}
+    }
+  } @else {
+    <svg lucideMousePointerClick [size]="15" /> Wybierz lokal, żeby zobaczyć go z bliska
+  }
+</div>

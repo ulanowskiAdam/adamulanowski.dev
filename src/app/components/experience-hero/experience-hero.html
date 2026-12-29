@@ -55,9 +55,9 @@
     <figure class="live-preview">
       <figcaption><span>Przykładowa firma</span><strong>{{ store.industry()?.label }}</strong></figcaption>
       <div id="concept-visual" class="visual">
-        <app-business-scene [industry]="store.industryId()" [step]="1" />
+        <app-miniature [industry]="store.industryId()" [compact]="true" />
       </div>
-      <p class="touch-hint">Przesuń palcem po makiecie, żeby ją obrócić ↔</p>
+
     </figure>
     <div class="demo-summary">
       <div class="summary-heading">

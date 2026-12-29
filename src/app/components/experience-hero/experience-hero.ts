@@ -1,12 +1,12 @@
 import { Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgComponentOutlet } from '@angular/common';
-import { BusinessScene } from './business-scene';
+import { Miniature } from './miniature';
 import { AddonId, ConfiguratorStore, IndustryId } from './configurator.store';
 
 @Component({
   selector: 'app-experience-hero',
-  imports: [RouterLink, NgComponentOutlet, BusinessScene],
+  imports: [RouterLink, NgComponentOutlet, Miniature],
   providers: [ConfiguratorStore],
   templateUrl: './experience-hero.html',
   styleUrl: './experience-hero.scss',

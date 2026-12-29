@@ -1,23 +1,19 @@
 <main id="main" tabindex="-1" appTextReveal>
   <section class="hero container" aria-labelledby="hero-title">
-    <div
-      class="hero-stage"
-      role="group"
-      aria-label="Podgląd makiety restauracji"
-    >
-      <app-business-scene industry="gastronomia" [step]="1" [prewarmIndustries]="false" />
-    </div>
+    <app-street class="hero-stage" role="group" aria-label="Interaktywna uliczka 3D" [(selection)]="selected" />
     <div class="hero-copy">
       <p class="eyebrow">Adam Ułanowski / rozwiązania dla firm</p>
-      <h1 id="hero-title">Strony internetowe.<br />Automatyzacje dla firm.</h1>
+      <h1 id="hero-title">Strony internetowe<span>.</span><br />Automatyzacje dla&nbsp;firm<span>.</span></h1>
       <p class="hero-description">
         Dla firm ze Szczecina i okolic tworzę strony, sklepy i aplikacje oraz łączę narzędzia,
         żeby ułatwić obsługę klientów i ograniczyć ręczną pracę.
       </p>
       <div class="actions">
         <a class="button primary" href="#contact">Porozmawiajmy o Twoim projekcie ↗</a>
-        <a id="configurator" class="button configurator-button" routerLink="/demo/konfigurator">
-          Dobierz rozwiązanie dla swojej firmy <span aria-hidden="true">→</span>
+        <a id="configurator" class="button configurator-button" routerLink="/demo/konfigurator"
+          [queryParams]="{ branza: active() }">
+          Dobierz funkcje dla {{ selected() ? audience[active()] : 'swojej firmy' }}
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

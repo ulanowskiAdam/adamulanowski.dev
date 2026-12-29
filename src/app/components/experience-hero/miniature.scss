@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+}
+.model {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  position: relative;
+}
+.model::before {
+  content: '';
+  position: absolute;
+  inset: 86% 13% 0;
+  background: radial-gradient(closest-side, #020602ab, transparent);
+  transform: rotate(5deg);
+  z-index: -1;
+}
+img,
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+canvas {
+  opacity: 0;
+}
+.evening img {
+  filter: brightness(0.64);
+}
+.model:not(.static) {
+  cursor: grab;
+}
+.static-label {
+  position: absolute;
+  bottom: 1%;
+  right: 1%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.model.dragging {
+  cursor: grabbing;
+}
+.live img {
+  opacity: 0;
+}
+.live canvas {
+  opacity: 1;
+}
+button {
+  position: absolute;
+  bottom: 1%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  background: none;
+  padding: 0 6px;
+}
+.orbit {
+  right: 1%;
+}
+.light {
+  left: 1%;
+}
+button svg {
+  color: var(--accent);
+}
+button:hover,
+button:focus-visible {
+  color: var(--accent);
+}
+:host(.compact) button {
+  bottom: 5px;
+}
+:host(.compact) button span {
+  display: none;
+}
+:host(.compact) button {
+  justify-content: center;
+  width: 44px;
+  background: #101310c9;
+  border-radius: 50%;
+}
+@media (max-width: 1040px) {
+  button span {
+    display: none;
+  }
+  button {
+    justify-content: center;
+    width: 44px;
+    bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live img {
+    transition: opacity 180ms ease-in;
+  }
+  .live canvas {
+    transition: opacity 160ms ease-out;
+  }
+  button:hover svg {
+    transform: rotate(-18deg);
+  }
+  button svg {
+    transition: transform 200ms;
+  }
+}
+@media print {
+  button,
+  canvas {
+    display: none;
+  }
+  .live img {
+    opacity: 1;
+  }
+}

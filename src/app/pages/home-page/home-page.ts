@@ -1,18 +1,22 @@
 import { ScreenshotMockup } from '../../components/screenshot-mockup';
 import { projects } from '../../content/projects';
-import { BusinessScene } from '../../components/experience-hero/business-scene';
-import { Component } from '@angular/core';
+import { Street } from '../../components/experience-hero/street';
+import type { IndustryId } from '../../components/experience-hero/configurator.store';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContactForm } from '../../components/contact-form/contact-form';
 import { TextReveal } from '../../components/text-reveal';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, ContactForm, BusinessScene, TextReveal, ScreenshotMockup],
+  imports: [RouterLink, ContactForm, Street, TextReveal, ScreenshotMockup],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
 export class HomePage {
+  readonly selected = signal<IndustryId | null>(null);
+  readonly active = computed(() => this.selected() ?? 'gastronomia');
+  readonly audience = { gastronomia: 'kawiarni', wizyty: 'salonu', fachowcy: 'serwisu' };
   readonly projects = projects;
   readonly services = [
 {
