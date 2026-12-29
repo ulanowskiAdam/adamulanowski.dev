@@ -50,15 +50,10 @@
   border: 1px solid var(--border);
   border-radius: 10px;
 }
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 26px;
-}
 .service-icon {
+  display: block;
+  text-align: right;
+  margin-bottom: 26px;
   color: var(--accent);
   font-size: 32px;
   line-height: 1;

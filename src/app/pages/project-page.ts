@@ -24,12 +24,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
     }
     <div class="project-story">
       <section>
-        <p class="eyebrow">01 / Potrzeba</p>
+        <p class="eyebrow">Potrzeba</p>
         <h2>Punkt wyjścia</h2>
         <p>{{ project.problem }}</p>
       </section>
       <section>
-        <p class="eyebrow">02 / Rozwiązanie</p>
+        <p class="eyebrow">Rozwiązanie</p>
         <h2>Co powstało</h2>
         <p>{{ project.solution }}</p>
         <ul>
@@ -39,7 +39,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
         </ul>
       </section>
       <section>
-        <p class="eyebrow">03 / Efekt</p>
+        <p class="eyebrow">Efekt</p>
         <h2>Co umożliwia rozwiązanie</h2>
         <p>{{ project.result }}</p>
       </section>

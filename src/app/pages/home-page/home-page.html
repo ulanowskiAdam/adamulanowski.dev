@@ -20,7 +20,7 @@
   </section>
   <section id="realizacje" class="work-section" aria-labelledby="work-title">
     <div class="container">
-      <p class="eyebrow">02 / Wybrane realizacje</p>
+      <p class="eyebrow">Wybrane realizacje</p>
       <div class="section-heading">
         <h2 id="work-title">Rzeczywiste firmy.<br />Działające rozwiązania.</h2>
         <p>
@@ -57,7 +57,7 @@
   </section>
   <section id="uslugi" class="section container" aria-labelledby="services-title">
     <span id="capabilities"></span>
-    <p class="eyebrow">03 / W czym mogę pomóc</p>
+    <p class="eyebrow">W czym mogę pomóc</p>
     <div class="section-heading">
       <h2 id="services-title">Co potrzebuje<br />Twoja firma?</h2>
       <p>
@@ -65,12 +65,9 @@
       </p>
     </div>
     <div class="service-grid">
-      @for (service of services; track service.title; let i = $index) {
+      @for (service of services; track service.title) {
         <article class="service-card">
-          <div class="card-top">
-            <span>0{{ i + 1 }}</span
-            ><span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
-          </div>
+          <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
           <h3>
             <a [routerLink]="service.path">{{ service.title }}</a>
           </h3>
@@ -85,23 +82,23 @@
     </div>
   </section>
   <section class="section container" aria-labelledby="process-title">
-    <p class="eyebrow">04 / Jak pracuję</p>
+    <p class="eyebrow">Jak pracuję</p>
     <h2 id="process-title">Zaczynamy od rozmowy.</h2>
     <ol class="process-grid">
       <li>
-        <span>01 / Poznaję potrzebę</span>
+        <span>Poznaję potrzebę</span>
         <h3>Co chcesz usprawnić?</h3>
         <p>Rozmawiamy o Twojej firmie, klientach i zadaniach, które zabierają czas.</p>
       </li>
       <li>
-        <span>02 / Ustalamy zakres</span>
+        <span>Ustalamy zakres</span>
         <h3>Jasny plan działania.</h3>
         <p>
           Proponuję rozwiązanie. Przed rozpoczęciem ustalamy zakres, wycenę i sposób współpracy.
         </p>
       </li>
       <li>
-        <span>03 / Buduję i wdrażam</span>
+        <span>Buduję i wdrażam</span>
         <h3>Widzisz postępy.</h3>
         <p>Sprawdzasz kolejne efekty. Razem testujemy rozwiązanie i przygotowujemy je do użycia.</p>
       </li>
@@ -118,7 +115,7 @@
       loading="lazy"
     />
     <div>
-      <p class="eyebrow">05 / Osoba za projektem</p>
+      <p class="eyebrow">Osoba za projektem</p>
       <h2 id="about-title">Cześć, jestem Adam.</h2>
       <p>
         Tworzę strony i aplikacje - od interfejsu po połączenia z innymi systemami. Lubię
@@ -130,7 +127,7 @@
   </section>
   <section id="contact" class="section container contact-grid" aria-labelledby="contact-title">
     <div>
-      <p class="eyebrow">06 / Kontakt</p>
+      <p class="eyebrow">Kontakt</p>
       <h2 id="contact-title">Opowiedz,<br />czego potrzebujesz.</h2>
       <p>
         Wystarczy kilka zdań o pomyśle lub problemie. Nie musisz jeszcze wiedzieć, jakie rozwiązanie
